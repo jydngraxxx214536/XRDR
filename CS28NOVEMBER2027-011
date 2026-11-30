@@ -282,7 +282,7 @@ https://cdn.gunadarma.ac.id/streams/ugtv/ingestugtv.m3u8
 =======================================================DAERAH======================================================
 =======================================
 
-#EXTINF:-1 tvg-id="itzplay.id" tvg-logo="https://i.imgur.com/SnCQIMq.jpeg" group-title="NASIONAL",1️⃣ INDOSIAR
+#EXTINF:-1 tvg-id="itzplay.id" tvg-logo="https://i.imgur.com/SnCQIMq.jpeg" group-title="NASIONAL",INDOSIAR
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleCoreMedia/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -290,7 +290,7 @@ https://cdn.gunadarma.ac.id/streams/ugtv/ingestugtv.m3u8
 #KODIPROP:inputstream.adaptive.license_key=https://sports.inisemar.my.id/ck.php?id=indosiar
 https://vidsemar.pages.dev/terraluna3/205.mpd
 
-#EXTINF:-1 tvg-id="RCTI" tvg-name="RCTI - Server 4" tvg-logo="https://i.imgur.com/9g1DpyS.jpeg" group-title="NASIONAL",🆕INEWS (🌓MG16)
+#EXTINF:-1 tvg-id="RCTI" tvg-name="RCTI - Server 4" tvg-logo="https://i.imgur.com/9g1DpyS.jpeg" group-title="NASIONAL",INEWS
 #EXTVLCOPT:http-user-agent=android-R+
 #EXTVLCOPT:http-referrer=https://www.rctiplus.com/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
@@ -299,18 +299,18 @@ https://rplus.inisemar.my.id/inews.m3u8
 ===========TRANS DTK
 =================== TRANS DTK (INI LANCAR)
 
-#EXTINF:-1 tvg-logo="https://i.imgur.com/9RUj0gR.jpeg" group-title="NASIONAL",0️⃣SCTV
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9RUj0gR.jpeg" group-title="NASIONAL",SCTV
 #EXTVLCOPT:http-user-agent=VidioPlayer/7.27.12
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 https://vidsemar.pages.dev/terraluna3/204.mpd
 
-#EXTINF:-1 tvg-id="ANTV.id" tvg-id="ANTV" tvg-logo="https://i.imgur.com/0TKN3pR.jpeg" group-title="NASIONAL",0️⃣ ANTV
+#EXTINF:-1 tvg-id="ANTV.id" tvg-id="ANTV" tvg-logo="https://i.imgur.com/0TKN3pR.jpeg" group-title="NASIONAL",ANTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64)
 #EXTVLCOPT:http-referrer=https://www.visionplus.id/
 https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8
 
-#EXTINF:-1 tvg-id="MENTARI TV |V|" tvg-name="MENTARI TV |V|" tvg-logo="https://i.imgur.com/YlhJSPq.jpeg" group-title="NASIONAL;ANAK",0️⃣MENTARI TV
+#EXTINF:-1 tvg-id="MENTARI TV |V|" tvg-name="MENTARI TV |V|" tvg-logo="https://i.imgur.com/YlhJSPq.jpeg" group-title="NASIONAL;ANAK",MENTARI TV
 #EXTVLCOPT:http-user-agent=VidioPlayer/7.27.12
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
