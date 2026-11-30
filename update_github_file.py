@@ -22,7 +22,6 @@ SOURCE_NASIONAL_URL = (
     "luthfikenteng/Ina/refs/heads/main/konsumen"
 )
 
-# URL Xaffin sudah diperbaiki
 SOURCE_XAFFIN_URL = (
     "https://raw.githubusercontent.com/Xaffin/-/refs/heads/main/"
     "%E0%B8%A3%E0%B9%88%E0%B8%B3%E0%B8%A3%E0%B8%A7%E0%B8%A2"
@@ -32,9 +31,9 @@ FILE_PREFIX = "CS"
 FILE_DATE = "28NOVEMBER2027"
 FILE_COUNT = 100
 
-COMMIT_MSG = "Auto sync NASIONAL, OLAHRAGA, FILM"
-SLEEP_BETWEEN_COMMITS_SEC = 0.7
+COMMIT_MSG = "Auto sync NASIONAL OLAHRAGA FILM"
 REQUEST_TIMEOUT = 45
+SLEEP_BETWEEN_COMMITS_SEC = 0.7
 
 JAKARTA_TZ = timezone(timedelta(hours=7))
 EXPIRE_HOUR_LOCAL = 13
@@ -45,7 +44,7 @@ EXPIRED_FOOTER = "Chat admin untuk memperpanjang masa aktif"
 
 
 # ============================================================
-# CUSTOM COVER NASIONAL
+# COVER NASIONAL
 # ============================================================
 
 CUSTOM_COVERS = {
@@ -93,6 +92,44 @@ CUSTOM_COVERS = {
     "UGTV": "",
     "KTV": "",
 }
+
+
+# ============================================================
+# 5 CHANNEL NASIONAL DARI XAＦＦIN
+# ============================================================
+
+NASIONAL_XAFFIN_CHANNELS = [
+    {
+        "key": "mentari",
+        "aliases": ["MENTARI TV"],
+        "cover": "https://i.imgur.com/YlhJSPq.jpeg",
+        "group": "NASIONAL;ANAK",
+    },
+    {
+        "key": "inews",
+        "aliases": ["INEWS"],
+        "cover": "https://i.imgur.com/9g1DpyS.jpeg",
+        "group": "NASIONAL",
+    },
+    {
+        "key": "sctv",
+        "aliases": ["SCTV"],
+        "cover": "https://i.imgur.com/9RUj0gR.jpeg",
+        "group": "NASIONAL",
+    },
+    {
+        "key": "indosiar",
+        "aliases": ["INDOSIAR"],
+        "cover": "https://i.imgur.com/SnCQIMq.jpeg",
+        "group": "NASIONAL",
+    },
+    {
+        "key": "antv",
+        "aliases": ["ANTV"],
+        "cover": "https://i.imgur.com/0TKN3pR.jpeg",
+        "group": "NASIONAL",
+    },
+]
 
 
 # ============================================================
@@ -311,10 +348,7 @@ def group_has(entry, target):
     target = target.strip().upper()
 
     for group in get_group_titles(entry):
-        parts = [
-            part.strip().upper()
-            for part in group.split(";")
-        ]
+        parts = [part.strip().upper() for part in group.split(";")]
 
         if target in parts:
             return True
@@ -326,10 +360,7 @@ def entry_has_any_group(entry, targets):
     targets = {item.upper() for item in targets}
 
     for group in get_group_titles(entry):
-        parts = {
-            part.strip().upper()
-            for part in group.split(";")
-        }
+        parts = {part.strip().upper() for part in group.split(";")}
 
         if parts.intersection(targets):
             return True
@@ -368,7 +399,121 @@ def make_output_entry(entry, category, title, cover):
 
 
 # ============================================================
-# EKSTRAK CHANNEL MAPPING
+# EKSTRAK 5 CHANNEL NASIONAL DARI XAＦＦIN
+# ============================================================
+
+def extract_nasional_xaffin(source_text):
+    _header, entries = split_playlist(source_text)
+
+    selected = []
+    found = set()
+
+    for entry in entries:
+        title = parse_display_title(entry)
+        normalized_title = normalize_text(title)
+
+        if not title or not group_has(entry, "NASIONAL"):
+            continue
+
+        for item in NASIONAL_XAFFIN_CHANNELS:
+            key = item["key"]
+
+            if key in found:
+                continue
+
+            matched = any(
+                normalize_text(alias) in normalized_title
+                for alias in item["aliases"]
+            )
+
+            if matched:
+                selected.append(
+                    make_output_entry(
+                        entry,
+                        item["group"],
+                        title,
+                        item["cover"],
+                    )
+                )
+
+                found.add(key)
+                print(f"NASIONAL Xaffin: {title}")
+                break
+
+    missing = [
+        item["key"]
+        for item in NASIONAL_XAFFIN_CHANNELS
+        if item["key"] not in found
+    ]
+
+    if missing:
+        raise RuntimeError(
+            "Channel NASIONAL dari Xaffin tidak ditemukan: "
+            + ", ".join(missing)
+            + ". Update dibatalkan."
+        )
+
+    return selected
+
+
+# ============================================================
+# EKSTRAK NASIONAL DARI SOURCE LAMA
+# 5 CHANNEL YANG DIPINDAHKAN AKAN DILEWATI
+# ============================================================
+
+def extract_nasional(source_text):
+    _header, entries = split_playlist(source_text)
+
+    selected = []
+
+    moved_aliases = [
+        normalize_text(alias)
+        for item in NASIONAL_XAFFIN_CHANNELS
+        for alias in item["aliases"]
+    ]
+
+    for entry in entries:
+        if not group_has(entry, "NASIONAL"):
+            continue
+
+        channel_name = parse_display_title(entry)
+
+        if not channel_name:
+            continue
+
+        normalized_title = normalize_text(channel_name)
+
+        if any(alias in normalized_title for alias in moved_aliases):
+            continue
+
+        normalized_cover_name = re.sub(
+            r"\s+",
+            " ",
+            channel_name.strip(),
+        ).upper()
+
+        cover = CUSTOM_COVERS.get(normalized_cover_name, "")
+
+        selected.append(
+            make_output_entry(
+                entry,
+                "NASIONAL",
+                channel_name,
+                cover,
+            )
+        )
+
+    if not selected:
+        raise RuntimeError(
+            "Tidak ada channel NASIONAL dari source lama."
+        )
+
+    print(f"NASIONAL source lama: {len(selected)}")
+    return selected
+
+
+# ============================================================
+# EKSTRAK OLAHRAGA DAN FILM
 # ============================================================
 
 def extract_mapped_channels(source_text, mapping, category, required_group):
@@ -437,49 +582,6 @@ def extract_mapped_channels(source_text, mapping, category, required_group):
             + ". Update dibatalkan."
         )
 
-    return selected
-
-
-# ============================================================
-# EKSTRAK NASIONAL
-# ============================================================
-
-def extract_nasional(source_text):
-    _header, entries = split_playlist(source_text)
-    selected = []
-
-    for entry in entries:
-        if not group_has(entry, "NASIONAL"):
-            continue
-
-        channel_name = parse_display_title(entry)
-
-        if not channel_name:
-            continue
-
-        normalized = re.sub(
-            r"\s+",
-            " ",
-            channel_name.strip(),
-        ).upper()
-
-        cover = CUSTOM_COVERS.get(normalized, "")
-
-        selected.append(
-            make_output_entry(
-                entry,
-                "NASIONAL",
-                channel_name,
-                cover,
-            )
-        )
-
-    if not selected:
-        raise RuntimeError(
-            "Kategori NASIONAL tidak ditemukan di source."
-        )
-
-    print(f"Channel NASIONAL ditemukan: {len(selected)}")
     return selected
 
 
@@ -730,13 +832,14 @@ def main():
     repo = github.get_repo(DEST_REPO)
 
     print("=" * 60)
-    print("CS PLAYLIST AUTO SYNC")
+    print("CS PLAYLIST AUTO SYNC - FINAL")
     print("=" * 60)
 
     expired = is_expired()
 
     if expired:
         print("Masa aktif habis. Hanya NASIONAL yang diganti.")
+
         category_entries = {
             "NASIONAL": build_expired_nasional(),
             "OLAHRAGA": [],
@@ -744,7 +847,7 @@ def main():
         }
 
     else:
-        # Ambil semua source sebelum mengubah playlist tujuan.
+        # Ambil source sebelum melakukan perubahan ke file tujuan.
         nasional_source = fetch_text(
             SOURCE_NASIONAL_URL,
             "NASIONAL",
@@ -755,7 +858,13 @@ def main():
             "Xaffin",
         )
 
-        nasional_entries = extract_nasional(nasional_source)
+        nasional_lama = extract_nasional(nasional_source)
+
+        nasional_xaffin = extract_nasional_xaffin(
+            xaffin_source
+        )
+
+        nasional_entries = nasional_lama + nasional_xaffin
 
         olahraga_entries = extract_mapped_channels(
             xaffin_source,
@@ -777,10 +886,13 @@ def main():
             "FILM": film_entries,
         }
 
-        print("\nRINGKASAN SOURCE")
-        print(f"NASIONAL : {len(nasional_entries)}")
-        print(f"OLAHRAGA : {len(olahraga_entries)}")
-        print(f"FILM     : {len(film_entries)}")
+        print("\n========== RINGKASAN SOURCE ==========")
+        print(f"NASIONAL source lama : {len(nasional_lama)}")
+        print(f"NASIONAL dari Xaffin : {len(nasional_xaffin)}")
+        print(f"TOTAL NASIONAL       : {len(nasional_entries)}")
+        print(f"OLAHRAGA             : {len(olahraga_entries)}")
+        print(f"FILM                 : {len(film_entries)}")
+        print("======================================")
 
     totals = {
         "updated": 0,
@@ -792,7 +904,7 @@ def main():
     targets = generate_target_files()
 
     for index, path in enumerate(targets, start=1):
-        print(f"\n========== {index}/{len(targets)} ==========")
+        print(f"\n========== FILE {index}/{len(targets)} ==========")
 
         try:
             status = update_one_file(
