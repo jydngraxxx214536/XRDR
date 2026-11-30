@@ -96,36 +96,42 @@ CUSTOM_COVERS = {
 
 # ============================================================
 # 5 CHANNEL NASIONAL DARI XAＦＦIN
+# JUDUL BERSIH TANPA EMBLEM DAN KETERANGAN
 # ============================================================
 
 NASIONAL_XAFFIN_CHANNELS = [
     {
         "key": "mentari",
         "aliases": ["MENTARI TV"],
+        "title": "MENTARI TV",
         "cover": "https://i.imgur.com/YlhJSPq.jpeg",
         "group": "NASIONAL;ANAK",
     },
     {
         "key": "inews",
         "aliases": ["INEWS"],
+        "title": "INEWS",
         "cover": "https://i.imgur.com/9g1DpyS.jpeg",
         "group": "NASIONAL",
     },
     {
         "key": "sctv",
         "aliases": ["SCTV"],
+        "title": "SCTV",
         "cover": "https://i.imgur.com/9RUj0gR.jpeg",
         "group": "NASIONAL",
     },
     {
         "key": "indosiar",
         "aliases": ["INDOSIAR"],
+        "title": "INDOSIAR",
         "cover": "https://i.imgur.com/SnCQIMq.jpeg",
         "group": "NASIONAL",
     },
     {
         "key": "antv",
         "aliases": ["ANTV"],
+        "title": "ANTV",
         "cover": "https://i.imgur.com/0TKN3pR.jpeg",
         "group": "NASIONAL",
     },
@@ -399,7 +405,7 @@ def make_output_entry(entry, category, title, cover):
 
 
 # ============================================================
-# EKSTRAK 5 CHANNEL NASIONAL DARI XAＦＦIN
+# EKSTRAK 5 CHANNEL NASIONAL DARI XAFFIN
 # ============================================================
 
 def extract_nasional_xaffin(source_text):
@@ -409,10 +415,10 @@ def extract_nasional_xaffin(source_text):
     found = set()
 
     for entry in entries:
-        title = parse_display_title(entry)
-        normalized_title = normalize_text(title)
+        source_title = parse_display_title(entry)
+        normalized_title = normalize_text(source_title)
 
-        if not title or not group_has(entry, "NASIONAL"):
+        if not source_title or not group_has(entry, "NASIONAL"):
             continue
 
         for item in NASIONAL_XAFFIN_CHANNELS:
@@ -431,24 +437,24 @@ def extract_nasional_xaffin(source_text):
                     make_output_entry(
                         entry,
                         item["group"],
-                        title,
+                        item["title"],
                         item["cover"],
                     )
                 )
 
                 found.add(key)
-                print(f"NASIONAL Xaffin: {title}")
+                print(f"NASIONAL Xaffin ditemukan: {item['title']}")
                 break
 
     missing = [
-        item["key"]
+        item["title"]
         for item in NASIONAL_XAFFIN_CHANNELS
         if item["key"] not in found
     ]
 
     if missing:
         raise RuntimeError(
-            "Channel NASIONAL dari Xaffin tidak ditemukan: "
+            "Channel NASIONAL Xaffin tidak ditemukan: "
             + ", ".join(missing)
             + ". Update dibatalkan."
         )
@@ -458,7 +464,7 @@ def extract_nasional_xaffin(source_text):
 
 # ============================================================
 # EKSTRAK NASIONAL DARI SOURCE LAMA
-# 5 CHANNEL YANG DIPINDAHKAN AKAN DILEWATI
+# 5 CHANNEL YANG DIPINDAHKAN TIDAK DIAMBIL LAGI
 # ============================================================
 
 def extract_nasional(source_text):
@@ -508,7 +514,7 @@ def extract_nasional(source_text):
             "Tidak ada channel NASIONAL dari source lama."
         )
 
-    print(f"NASIONAL source lama: {len(selected)}")
+    print(f"NASIONAL dari source lama: {len(selected)}")
     return selected
 
 
@@ -516,7 +522,12 @@ def extract_nasional(source_text):
 # EKSTRAK OLAHRAGA DAN FILM
 # ============================================================
 
-def extract_mapped_channels(source_text, mapping, category, required_group):
+def extract_mapped_channels(
+    source_text,
+    mapping,
+    category,
+    required_group,
+):
     _header, entries = split_playlist(source_text)
 
     selected = []
@@ -540,10 +551,10 @@ def extract_mapped_channels(source_text, mapping, category, required_group):
     )
 
     for entry in entries:
-        title = parse_display_title(entry)
-        normalized_title = normalize_text(title)
+        source_title = parse_display_title(entry)
+        normalized_title = normalize_text(source_title)
 
-        if not title or not group_has(entry, required_group):
+        if not source_title or not group_has(entry, required_group):
             continue
 
         for item in ordered_mapping:
@@ -566,7 +577,7 @@ def extract_mapped_channels(source_text, mapping, category, required_group):
                 )
 
                 found.add(key)
-                print(f"{category}: {item['title']} ditemukan")
+                print(f"{category} ditemukan: {item['title']}")
                 break
 
     missing = [
@@ -847,7 +858,7 @@ def main():
         }
 
     else:
-        # Ambil source sebelum melakukan perubahan ke file tujuan.
+        # Ambil dan validasi semua source sebelum mengubah file tujuan.
         nasional_source = fetch_text(
             SOURCE_NASIONAL_URL,
             "NASIONAL",
