@@ -7,24 +7,6 @@
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; SM-G9980) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Mobile Safari/537.36
 https://d2tjypxxy769fn.cloudfront.net/out/v1/b8b9b1d5f80f45649b4a3619291551ab/index.mpd
 
-#EXTINF:0 tvg-id="GTV HD [3].id" tvg-logo="https://i.imgur.com/1j9g86q.jpeg" group-title="NASIONAL",GTV
-#EXTVLCOPT:http-user-agent=android-R+
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#https://beetv.my.id/xstreamx/rctiplus.m3u8?ch=gtv
-#https://r-plus.sedotcw3.workers.dev/index.m3u8?id=gtv
-#https://rplus.inisemar.my.id/gtv.m3u8
-https://rplus.inisemar.my.id/gtv.m3u8
-
-=======================================
-
-#EXTINF:-1 tvg-id="RCTI [1].id" tvg-logo="https://i.imgur.com/eb6Wra7.jpeg" group-title="NASIONAL",RCTI
-#EXTVLCOPT:http-user-agent=android-R+
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti
-#https://beetv.my.id/xstreamx/rctiplus.m3u8?ch=rcti
-#https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti
-https://rplus.inisemar.my.id/rcti.m3u8
-
 #EXTINF:-1 tvg-id="RCTI [1].id" tvg-logo="https://i.imgur.com/eb6Wra7.jpeg" group-title="NASIONAL",RCTI V+
 #KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
 #KODIPROP:inputstream.adaptive.license_key=https://adem1.serv00.net/vision/adem_vision2.php?id=1&type=license
@@ -33,13 +15,6 @@ https://rplus.inisemar.my.id/rcti.m3u8
 https://d2xz2v5wuvgur6.cloudfront.net/out/v1/997ce8767b604fae9fce05379b3b8b3a/index.mpd
 
 =======================================
-
-#EXTINF:-1 tvg-id="MNCTV HD [2][203]" tvg-logo="https://i.imgur.com/PJHcc0j.jpeg" group-title="NASIONAL",MNC TV
-#EXTVLCOPT:http-user-agent=android-R+
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#https://beetv.my.id/xstreamx/rctiplus.m3u8?ch=mnctv
-#https://r-plus.sedotcw3.workers.dev/index.m3u8?id=mnctv
-https://rplus.inisemar.my.id/mnctv.m3u8
 
 #EXTINF:-1 tvg-id="MNCTV HD [2]" tvg-logo="https://i.imgur.com/PJHcc0j.jpeg" group-title="NASIONAL",MNC TV V+
 #KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
