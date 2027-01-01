@@ -273,10 +273,8 @@ https://rplus.inisemar.my.id/inews.m3u8
 =================== TRANS DTK (INI LANCAR)
 
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9RUj0gR.jpeg" group-title="NASIONAL",SCTV
-#EXTVLCOPT:http-user-agent=VidioPlayer/7.27.12
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-https://vidsemar.pages.dev/terraluna3/204.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+https://op-group1-densxvisionhd-1.dens.tv/h/h0217/index.m3u8
 
 #EXTINF:-1 tvg-id="ANTV.id" tvg-id="ANTV" tvg-logo="https://i.imgur.com/0TKN3pR.jpeg" group-title="NASIONAL",ANTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64)
